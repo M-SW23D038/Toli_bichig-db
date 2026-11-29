@@ -2,6 +2,7 @@
 using System.Data;
 using System.Data.SQLite;
 using System.Windows.Forms;
+using System.IO;
 
 namespace Toli_bichig
 {
@@ -15,10 +16,33 @@ namespace Toli_bichig
         public Form1()
         {
             InitializeComponent();
+            connectionString = $"Data Source={GetDatabasePath("toli.db")};Version=3;";
+            savedConnectionString = $"Data Source={GetDatabasePath("saved.db")};Version=3;";
+
+
             comboBox1.Items.AddRange(new string[] { "Бүгд", "Англи", "Монгол", "Орос" });
             comboBox1.SelectedIndex = 0;
             LoadData();
             LoadSavedData();
+        }
+
+        private string GetDatabasePath(string fileName)
+        {
+            string appDir = AppDomain.CurrentDomain.BaseDirectory;
+            string dataDir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "Toli");
+            Directory.CreateDirectory(dataDir);
+
+            string targetPath = Path.Combine(dataDir, fileName);
+            string sourcePath = Path.Combine(appDir, fileName);
+
+            if (!File.Exists(targetPath) && File.Exists(sourcePath))
+            {
+                File.Copy(sourcePath, targetPath);
+            }
+
+            return targetPath;
         }
 
         // words table-iig haruulah
@@ -200,7 +224,7 @@ namespace Toli_bichig
                 return;
             }
 
-            string connectionString = "Data Source=C:\\dict\\toli.db;Version=3;";
+           
             using (var conn = new SQLiteConnection(connectionString))
             {
                 conn.Open();
@@ -230,7 +254,7 @@ namespace Toli_bichig
             DialogResult dialogResult = MessageBox.Show("Энэ үгийг устгах уу?", "Баталгаажуулалт", MessageBoxButtons.YesNo);
             if (dialogResult == DialogResult.Yes)
             {
-                string connectionString = "Data Source=C:\\dict\\toli.db;Version=3;";
+               
                 using (var conn = new SQLiteConnection(connectionString))
                 {
                     conn.Open();
