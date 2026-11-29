@@ -254,16 +254,39 @@ namespace Toli_bichig
             DialogResult dialogResult = MessageBox.Show("Энэ үгийг устгах уу?", "Баталгаажуулалт", MessageBoxButtons.YesNo);
             if (dialogResult == DialogResult.Yes)
             {
-               
                 using (var conn = new SQLiteConnection(connectionString))
                 {
                     conn.Open();
-                    string query = "DELETE FROM words WHERE id = @id;";
 
+                    // 1. Сонгосон үгийг устгах
+                    string query = "DELETE FROM words WHERE id = @id;";
                     using (var cmd = new SQLiteCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@id", selectedId);
                         cmd.ExecuteNonQuery();
+                    }
+
+                    // 2. Устгасан ID-аас хойших бүх мөрийн ID-г 1-ээр урагшлуулах
+                    string shiftQuery = "UPDATE words SET id = id - 1 WHERE id > @id;";
+                    using (var cmd = new SQLiteCommand(shiftQuery, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@id", selectedId);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    // 3. sqlite_sequence хүснэгт байвал тоолуурыг шинэчлэх
+                    string checkSeq = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='sqlite_sequence';";
+                    using (var checkCmd = new SQLiteCommand(checkSeq, conn))
+                    {
+                        long hasSeq = (long)checkCmd.ExecuteScalar();
+                        if (hasSeq > 0)
+                        {
+                            string resetSeqQuery = "UPDATE sqlite_sequence SET seq = (SELECT IFNULL(MAX(id), 0) FROM words) WHERE name = 'words';";
+                            using (var seqCmd = new SQLiteCommand(resetSeqQuery, conn))
+                            {
+                                seqCmd.ExecuteNonQuery();
+                            }
+                        }
                     }
                 }
 
