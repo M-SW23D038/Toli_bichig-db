@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+!ToliSetup/Release/
+!ToliSetup/Release/ToliSetup.msi
+!ToliSetup/Release/setup.exe
