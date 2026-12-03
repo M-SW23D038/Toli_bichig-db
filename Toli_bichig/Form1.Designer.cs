@@ -45,6 +45,7 @@
             textBox2 = new TextBox();
             textBox3 = new TextBox();
             textBox4 = new TextBox();
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
             SuspendLayout();
@@ -93,7 +94,7 @@
             dataGridView2.Location = new Point(580, 80);
             dataGridView2.Name = "dataGridView2";
             dataGridView2.RowHeadersWidth = 51;
-            dataGridView2.Size = new Size(216, 419);
+            dataGridView2.Size = new Size(563, 419);
             dataGridView2.TabIndex = 4;
             dataGridView2.CellContentClick += dataGridView2_CellContentClick;
             // 
@@ -211,11 +212,22 @@
             textBox4.TabIndex = 16;
             textBox4.TextChanged += textBox4_TextChanged;
             // 
+            // button1
+            // 
+            button1.Location = new Point(651, 583);
+            button1.Name = "button1";
+            button1.Size = new Size(156, 29);
+            button1.TabIndex = 17;
+            button1.Text = "Тухай";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(810, 651);
+            ClientSize = new Size(1160, 651);
+            Controls.Add(button1);
             Controls.Add(textBox4);
             Controls.Add(textBox3);
             Controls.Add(textBox2);
@@ -260,5 +272,6 @@
         private TextBox textBox2;
         private TextBox textBox3;
         private TextBox textBox4;
+        private Button button1;
     }
 }

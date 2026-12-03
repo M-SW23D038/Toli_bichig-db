@@ -101,7 +101,7 @@ namespace Toli_bichig
         {
 
         }
-        
+
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
             string keyword = textBox1.Text.Trim();
@@ -148,7 +148,7 @@ namespace Toli_bichig
                 }
             }
         }
-        
+
         private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
@@ -224,7 +224,7 @@ namespace Toli_bichig
                 return;
             }
 
-           
+
             using (var conn = new SQLiteConnection(connectionString))
             {
                 conn.Open();
@@ -340,7 +340,7 @@ namespace Toli_bichig
             string monWord = selectedRow.Cells["mon"].Value.ToString();
             string rusWord = selectedRow.Cells["rus"].Value.ToString();
 
-            
+
 
             using (var conn = new SQLiteConnection(savedConnectionString))
             {
@@ -379,6 +379,21 @@ namespace Toli_bichig
         {
         }
 
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string info =
+    "Толь бичиг\n" +
+    "Хувилбар: 1.0.0\n\n" +
+    "Англи - Орос - Монгол толь бичиг.\n\n" +
+    "Оюутны код: M.SW23D038\n" +
+    "Оюутан: А.Одончимэг";
 
+            MessageBox.Show(
+                info,
+                "Програмын тухай",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            );
+        }
     }
 }
